@@ -108,7 +108,7 @@ public class UsuarioActualService {
         return usuario;
     }
 
-    private Usuario obtenerUsuarioActualOriginal() {
+    public Usuario obtenerUsuarioActualOriginal() {
         Authentication autenticacion = SecurityContextHolder.getContext().getAuthentication();  // Obtienes la autenticación de FiltroAutenticacionFirebase
         if (autenticacion == null || !(autenticacion.getPrincipal() instanceof Usuario usuario)) { // Compruebas si hay un usuario en el contexto actual
             throw new NingunUsuarioAutenticadoException("No hay un usuario autenticado");
