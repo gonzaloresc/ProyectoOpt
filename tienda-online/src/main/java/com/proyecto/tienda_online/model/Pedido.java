@@ -1,6 +1,7 @@
 package com.proyecto.tienda_online.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,11 +17,11 @@ public class Pedido {
     private BigDecimal subtotal;
     private BigDecimal gastosEnvio;
     private BigDecimal total;
-    private List<LineaPedido> lineas = new ArrayList<>();
+    private ArrayList<LineaPedido> lineas = new ArrayList<>();
 
     public Pedido() {}
 
-    public Pedido(Long id, String codigo, Usuario usuario, LocalDateTime fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastosEnvio, BigDecimal total, List<LineaPedido> lineas) {
+    public Pedido(Long id, String codigo, Usuario usuario, LocalDateTime fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastosEnvio, BigDecimal total, ArrayList<LineaPedido> lineas) {
         this.id = id;
         this.codigo = codigo;
         this.usuario = usuario;
@@ -105,11 +106,11 @@ public class Pedido {
         this.total = total;
     }
 
-    public List<LineaPedido> getLineas() {
+    public ArrayList<LineaPedido> getLineas() {
         return lineas;
     }
 
-    public void setLineas(List<LineaPedido> lineas) {
+    public void setLineas(ArrayList<LineaPedido> lineas) {
         this.lineas = lineas;
     }
 }
