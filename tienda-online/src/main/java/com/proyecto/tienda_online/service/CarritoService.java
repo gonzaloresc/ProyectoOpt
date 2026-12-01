@@ -206,6 +206,8 @@ public class CarritoService {
             // Se suma cada resultado de las líneas al subtotal del carrito
             subtotal = subtotal.add(subtotalLinea);
 
+            numeroArticulos += l.getCantidad();
+
             // Alomejor ya no hay unidades es un componente disponible, estos bloques son para revisarlo
             if (c.getActivo() == false){
                 avisos.add("El componente "+c.getNombre()+" ha sido retirado.");
