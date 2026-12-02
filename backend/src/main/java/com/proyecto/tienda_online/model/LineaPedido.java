@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class LineaPedido {
 
-    private Componente componente;
+    private Long idComponente;
     private String nombreComponente;
     private BigDecimal precioUnitario;
     private Integer cantidad;
@@ -12,20 +12,20 @@ public class LineaPedido {
 
     public LineaPedido() {}
 
-    public LineaPedido(Componente componente, String nombreComponente, BigDecimal precioUnitario, Integer cantidad, BigDecimal subtotal) {
-        this.componente = componente;
+    public LineaPedido(Long idComponente, String nombreComponente, BigDecimal precioUnitario, Integer cantidad, BigDecimal subtotal) {
+        this.idComponente = idComponente;
         this.nombreComponente = nombreComponente;
         this.precioUnitario = precioUnitario;
         this.cantidad = cantidad;
         this.subtotal = subtotal;
     }
 
-    public Componente getComponente() {
-        return componente;
+    public Long getIdComponente() {
+        return idComponente;
     }
 
-    public void setComponente(Componente componente) {
-        this.componente = componente;
+    public void setIdComponente(Long idComponente) {
+        this.idComponente = idComponente;
     }
 
     public String getNombreComponente() {

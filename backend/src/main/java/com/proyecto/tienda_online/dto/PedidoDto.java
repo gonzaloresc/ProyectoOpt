@@ -1,29 +1,33 @@
-package com.proyecto.tienda_online.model;
+package com.proyecto.tienda_online.dto;
+
+import com.proyecto.tienda_online.model.EstadoPedido;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.List;
 
-public class Pedido {
-
+public class PedidoDto {
     private Long id;
     private String codigo;
-    private Usuario usuario;
+    private Long usuarioId;
+    private String usuarioEmail;
     private LocalDateTime fecha;
     private EstadoPedido estado;
     private String direccionEnvio;
     private BigDecimal subtotal;
     private BigDecimal gastosEnvio;
     private BigDecimal total;
-    private List<LineaPedido> lineas = new ArrayList<>();
+    private ArrayList<LineaPedidoDto> lineas = new ArrayList<>();
 
-    public Pedido() {}
+    public PedidoDto() {
+    }
 
-    public Pedido(Long id, String codigo, Usuario usuario, LocalDateTime fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastosEnvio, BigDecimal total, List<LineaPedido> lineas) {
+    public PedidoDto(Long id, String codigo, Long usuarioId, String usuarioEmail, LocalDateTime fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastosEnvio, BigDecimal total, ArrayList<LineaPedidoDto> lineas) {
         this.id = id;
         this.codigo = codigo;
-        this.usuario = usuario;
+        this.usuarioId = usuarioId;
+        this.usuarioEmail = usuarioEmail;
         this.fecha = fecha;
         this.estado = estado;
         this.direccionEnvio = direccionEnvio;
@@ -49,12 +53,20 @@ public class Pedido {
         this.codigo = codigo;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Long getUsuarioId() {
+        return usuarioId;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
+    }
+
+    public String getUsuarioEmail() {
+        return usuarioEmail;
+    }
+
+    public void setUsuarioEmail(String usuarioEmail) {
+        this.usuarioEmail = usuarioEmail;
     }
 
     public LocalDateTime getFecha() {
@@ -105,11 +117,11 @@ public class Pedido {
         this.total = total;
     }
 
-    public List<LineaPedido> getLineas() {
+    public ArrayList<LineaPedidoDto> getLineas() {
         return lineas;
     }
 
-    public void setLineas(List<LineaPedido> lineas) {
+    public void setLineas(ArrayList<LineaPedidoDto> lineas) {
         this.lineas = lineas;
     }
 }
