@@ -6,9 +6,7 @@ import com.proyecto.tienda_online.exception.ComponenteNoEncontradoException;
 import com.proyecto.tienda_online.exception.SeccionHardwareNoEncontradaException;
 import com.proyecto.tienda_online.model.Componente;
 import com.proyecto.tienda_online.model.Direccion;
-import com.proyecto.tienda_online.model.Orden;
 import com.proyecto.tienda_online.model.SeccionHardware;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -437,6 +435,16 @@ public class ComponenteService implements ObtenerComponentes{
         if (dto.getPrecio()==null || dto.getPrecio().compareTo(BigDecimal.ZERO) <= 0){throw new ComponenteInvalidoException("El precio tiene que ser mas que 0");}
         if (dto.getStock()==null || dto.getStock() < 0){throw new ComponenteInvalidoException("El stock no puede ser menor que 0");}
         if (dto.getSeccionHardwareId()==null){throw new ComponenteInvalidoException("Tienes que poner un id de seccion");}
+    }
+
+    // Restar stock para PedidoService
+    public void modificarStockPorCantidad(Long id, Integer cantidad) {
+        Componente componente = obtenerComponenteOriginalPorId(id);
+        if(cantidad == 0){throw new ComponenteInvalidoException("Tienes que meter una cantidad");}
+        int stockResultante = componente.getStock() + cantidad;
+        if (stockResultante < 0) {throw new ComponenteInvalidoException("El stock no puede ser menor que 0");}
+        componente.setStock(stockResultante);
+
     }
 
     // Metodo para SeccionHardwareService y evitar dependencia circular

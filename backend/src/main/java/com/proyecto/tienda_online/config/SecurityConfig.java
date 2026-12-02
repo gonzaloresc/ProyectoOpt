@@ -28,9 +28,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth // Definimos qué rutas necesitan permisos
                         .requestMatchers("/api/admin", "/api/admin/**") // Solo los administradores pueden acceder
                         .hasRole("ADMIN")
+                        .requestMatchers("/api/pedidos", "/api/pedidos/**", "/api/carrito", "/api/carrito/**"
+                        ).hasAnyRole("ADMIN", "CLIENTE")  // En las rutas pedidos y carrito tienes que estar auntenticado
                         .anyRequest().permitAll() // El resto de rutas son públicas
-                )
-                .addFilterBefore(filtroFirebase, UsernamePasswordAuthenticationFilter.class); // Añadimos el filtro de Firebase
+                ).addFilterBefore(filtroFirebase, UsernamePasswordAuthenticationFilter.class); // Añadimos el filtro de Firebase
+
         return http.build();
     }
 
